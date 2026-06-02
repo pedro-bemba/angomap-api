@@ -1,0 +1,101 @@
+<%
+  const activePage = 'terms';
+  const title = 'Termos de Uso - Angomap API';
+%>
+
+<div class="legal-page py-5">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+            
+            <h2 class="display-5 fw-bold mb-3" style="color: #fff;">
+                Termos e <span style="color: #00ff9d;">Condições</span>
+            </h2>
+            <div class="divider-glow mx-auto mb-4"></div>
+            <p class="lead mx-auto" style="color: #00ff9d; max-width: 600px;">
+                Ao utilizar a API, concorda com os termos abaixo
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="legal-content p-4 p-md-5">
+                    <h3>1. Aceitação dos Termos</h3>
+                    <p>Ao aceder ou utilizar a Angomap API, concorda em cumprir estes Termos de Uso. Se não concordar, não utilize a API.</p>
+
+                    <h3>2. Licença de Utilização</h3>
+                    <p>Concedemos uma licença limitada, não exclusiva e revogável para aceder e utilizar a API para fins legítimos, respeitando os limites técnicos estabelecidos (100 requisições por minuto por IP).</p>
+
+                    <h3>3. Restrições</h3>
+                    <p>Não é permitido:</p>
+                    <ul>
+                        <li>Utilizar a API para actividades ilegais ou maliciosas.</li>
+                        <li>Contornar os mecanismos de limitação de taxa.</li>
+                        <li>Revender ou redistribuir os dados da API como uma base de dados independente sem transformação significativa.</li>
+                        <li>Utilizar a API de forma a sobrecarregar os nossos servidores.</li>
+                    </ul>
+
+                    <h3>4. Propriedade Intelectual</h3>
+                    <p>Todos os direitos sobre os dados geográficos pertencem ao Estado Angolano (fontes oficiais). O código da API e a sua documentação são propriedade da Angomap API, licenciados sob MIT.</p>
+
+                    <h3>5. Isenção de Garantias</h3>
+                    <p>A API é fornecida “como está”, sem garantias de disponibilidade total, exactidão absoluta ou ausência de erros. Os dados são provenientes de fontes oficiais, mas podem conter imprecisões.</p>
+
+                    <h3>6. Limitação de Responsabilidade</h3>
+                    <p>Em nenhum caso seremos responsáveis por danos directos, indirectos ou consequenciais decorrentes do uso ou incapacidade de usar a API.</p>
+
+                    <h3>7. Alterações aos Termos</h3>
+                    <p>Reservamo-nos o direito de modificar estes Termos a qualquer momento. As alterações publicadas nesta página entram em vigor imediatamente.</p>
+
+                    <h3>8. Lei Aplicável</h3>
+                    <p>Estes Termos são regidos pelas leis da República de Angola.</p>
+
+                    <h3>9. Contacto</h3>
+                    <p>Para questões relacionadas com os Termos, contacte <a href="mailto:suporte@angomap.com">suporte@angomap.com</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0e27 0%, #141b3d 100%);
+        min-height: 70vh;
+    }
+
+    .divider-glow {
+        width: 80px;
+        height: 3px;
+        background: #00ff9d;
+        border-radius: 3px;
+        box-shadow: 0 0 10px rgba(0,255,157,0.5);
+    }
+    .legal-content {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 5px;
+        backdrop-filter: blur(4px);
+    }
+    .legal-content h3 {
+        color: #00ff9d;
+        font-size: 1.3rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .legal-content p, .legal-content ul {
+        color: #cbd5e1;
+        line-height: 1.6;
+    }
+    .legal-content ul {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .legal-content a {
+        color: #00ff9d;
+        text-decoration: none;
+    }
+    .legal-content a:hover {
+        text-decoration: underline;
+    }
+</style>

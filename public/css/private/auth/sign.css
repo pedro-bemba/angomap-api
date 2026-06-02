@@ -1,0 +1,422 @@
+/* ==============================================
+   RESET E VARIÁVEIS
+   ============================================== */
+.signup-form * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.signup-form {
+    --primary: #00ff9d;
+    --primary-dark: #00cc7d;
+    --primary-soft: rgba(0, 255, 157, 0.12);
+    --dark-bg: #0a0e27;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --error: #ef4444;
+    --error-bg: #fef2f2;
+    --success: #10b981;
+    --success-bg: #ecfdf5;
+    --border-radius: 1rem;
+    --border-radius-sm: 0.75rem;
+    --transition: all 0.25s ease;
+}
+
+/* ==============================================
+   INDICADOR DE ETAPAS (2 etapas)
+   ============================================== */
+.steps-indicator {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.steps-indicator::before {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gray-200);
+    z-index: 0;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    cursor: pointer;
+}
+
+.step-circle {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    transition: var(--transition);
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.step-number {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.step-icon {
+    font-size: 1.1rem;
+    display: none;
+}
+
+.step.active .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--dark-bg);
+    box-shadow: 0 4px 12px rgba(0, 255, 157, 0.3);
+    transform: scale(1.02);
+}
+
+.step.completed .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--dark-bg);
+}
+
+.step.completed .step-number {
+    display: none;
+}
+
+.step.completed .step-icon {
+    display: inline-block;
+}
+
+.step-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--gray-400);
+    letter-spacing: -0.2px;
+    transition: var(--transition);
+}
+
+.step.active .step-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ==============================================
+   FORM STEPS ANIMATION
+   ============================================== */
+.form-step {
+    display: none;
+    animation: fadeSlideIn 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==============================================
+   FORM ELEMENTOS
+   ============================================== */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 0.5rem;
+    display: block;
+    letter-spacing: -0.2px;
+}
+
+.input-group-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--gray-400);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.5rem;
+    font-size: 0.9rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-sm);
+    background: white;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-control.is-invalid {
+    border-color: var(--error);
+    background-image: none;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.invalid-feedback {
+    font-size: 0.7rem;
+    color: var(--error);
+    margin-top: 0.3rem;
+    display: none;
+}
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-control.is-invalid + .invalid-feedback {
+    display: block;
+}
+
+/* Toggle password */
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--gray-400);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.25rem;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--gray-600);
+}
+
+/* Checkbox custom */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-check-input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.form-check-label {
+    color: var(--gray-600);
+    font-size: 0.8rem;
+}
+
+.form-check-label a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-check-label a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================================
+   BOTÕES
+   ============================================== */
+.btn-next, .btn-submit {
+    background: var(--primary);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    padding: 0.85rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-bg);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-next:hover, .btn-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 255, 157, 0.3);
+}
+
+.btn-prev {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-sm);
+    padding: 0.85rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-prev:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-sm);
+    padding: 0.85rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-outline:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    transform: translateY(-1px);
+}
+
+/* ==============================================
+   DIVIDER
+   ============================================== */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gray-200);
+}
+
+.divider span {
+    background: white;
+    padding: 0 1rem;
+    position: relative;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+/* ==============================================
+   MENSAGENS FLUTUANTES (alerts)
+   ============================================== */
+.alert-message {
+    padding: 0.85rem 1rem;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.alert-error {
+    background: var(--error-bg);
+    color: var(--error);
+    border-left: 3px solid var(--error);
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border-left: 3px solid var(--success);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================================
+   RESPONSIVIDADE
+   ============================================== */
+@media (max-width: 520px) {
+    .step-circle {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+    .step-number {
+        font-size: 0.8rem;
+    }
+    .step-icon {
+        font-size: 0.85rem;
+    }
+    .step-label {
+        font-size: 0.6rem;
+    }
+    .steps-indicator::before {
+        top: 1.3rem;
+    }
+    .form-control {
+        padding: 0.7rem 1rem 0.7rem 2.3rem;
+        font-size: 0.85rem;
+    }
+    .btn-next, .btn-submit, .btn-prev {
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+}

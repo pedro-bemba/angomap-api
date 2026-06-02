@@ -1,0 +1,64 @@
+<!-- Container para Toasts (estilo Bootstrap) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100"></div>
+
+<!-- Header com pesquisa e contador -->
+<div class="table-header">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar província...">
+  </div>
+  <div class="table-info">
+    Total: <strong id="totalCount"><%= provincias ? provincias.length : 0 %></strong>
+  </div>
+</div>
+
+<!-- Tabela -->
+<div class="table-wrapper">
+  <table class="table" id="provinciasTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Capital</th>
+        <th>Municípios</th>
+        <th>Estado</th>
+        <th>Data</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="provinciasTableBody">
+      <% if (provincias && provincias.length) { %>
+        <% provincias.forEach(prov => { %>
+          <tr data-id="<%= prov.id %>" data-nome="<%= prov.nome.toLowerCase() %>">
+            <td class="id-cell" data-label="ID">#<%= prov.id %></td>
+            <td class="nome-cell" data-label="Nome"><%= prov.nome %></td>
+            <td class="capital-cell" data-label="Capital"><%= prov.capital || '—' %></td>
+            <td class="municipios-cell" data-label="Municípios"><span class="badge"><%= prov.total_municipios || 0 %></span></td>
+            <td class="estado-cell" data-label="Estado"><span class="badge <%= prov.estado == 1 ? 'status-on' : 'status-off' %>"><%= prov.estado == 1 ? 'Activo' : 'Inactivo' %></span></td>
+            <td class="data-cell" data-label="Data"><%= prov.criado_em ? new Date(prov.criado_em).toLocaleDateString() : '—' %></td>
+            <td class="acoes-cell">
+              <div class="actions">
+                <button class="btn-action btn-edit" onclick="editProvincia(<%= prov.id %>)">Editar</button>
+                <button class="btn-action btn-delete" onclick="deleteProvincia(<%= prov.id %>)">Apagar</button>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="7" class="empty">Nenhuma província encontrada</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginação -->
+<div class="pagination-controls">
+  <div class="pagination-buttons">
+    <button id="prevPageBtn" class="btn-pagination" disabled>« Anterior</button>
+    <span id="pageInfo">Página 1 de 1</span>
+    <button id="nextPageBtn" class="btn-pagination" disabled>Próxima »</button>
+  </div>
+</div>
+
+
+<link rel="stylesheet" href="/css/private/provincias/_table.css">
+<script src="/js/private/provincias/_table.js"></script>

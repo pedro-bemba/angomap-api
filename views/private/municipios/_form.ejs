@@ -1,0 +1,35 @@
+<div class="form-panel">
+  <div class="form-header">
+    <h3 id="formTitle">Novo Município</h3>
+    <button type="button" id="resetFormBtn" class="reset-btn">＋</button>
+  </div>
+
+  <form id="municipioForm">
+    <div class="form-group">
+      <label>Nome do Município *</label>
+      <input type="text" id="nome" name="nome" placeholder="Ex: Luanda" required>
+    </div>
+
+    <div class="form-group">
+      <label>Província *</label>
+      <select id="id_provincia" name="id_provincia" required>
+        <option value="">Seleccione uma província</option>
+        <% provincias.forEach(prov => { %>
+          <option value="<%= prov.id %>"><%= prov.nome %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-switch">
+      <span>Município activo</span>
+      <input type="checkbox" id="estado" checked>
+    </div>
+
+    <button type="submit" id="submitBtn" class="btn-submit">Salvar</button>
+  </form>
+
+  <div id="formAlert" class="alert"></div>
+</div>
+
+<link rel="stylesheet" href="/css/private/municipios/_form.css">
+<script src="/js/private/municipios/_form.js"></script>

@@ -1,0 +1,100 @@
+  .form-panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 3px;
+    padding: 1.4rem;
+  }
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .form-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f3f4f6;
+    margin: 0;
+  }
+  .reset-btn {
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    color: #6b7280;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    color: #ef4444;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .detail-value {
+    background: rgba(0,0,0,0.4);
+    padding: 0.65rem;
+    border-radius: 3px;
+    color: #f3f4f6;
+    word-break: break-word;
+  }
+  .message-content {
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  textarea.form-control {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.4);
+    color: #f3f4f6;
+  }
+  textarea.form-control:focus {
+    border-color: #00ff9d;
+    outline: none;
+  }
+  .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .btn {
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-success {
+    background: #10b981;
+    color: white;
+  }
+  .btn-success:hover {
+    background: #059669;
+  }
+  .btn-primary {
+    background: #00ff9d;
+    color: #0a0e27;
+  }
+  .btn-primary:hover {
+    background: #00cc7d;
+  }
+  .alert-info {
+    background: rgba(59,130,246,0.1);
+    border-left: 3px solid #3b82f6;
+    padding: 0.75rem;
+    border-radius: 3px;
+    color: #60a5fa;
+  }
+  .alert {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    display: none;
+  }
+  .alert.error { color: #ef4444; }
+  .alert.success { color: #00ff9d; }

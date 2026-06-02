@@ -1,0 +1,112 @@
+  /* Estilo original (simples, consistente com a tabela anterior) */
+  .form-panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 3px;
+    padding: 1.4rem;
+    max-width: 400px;
+  }
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .form-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f3f4f6;
+  }
+  .reset-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    color: #6b7280;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .reset-btn:hover {
+    color: #00ff9d;
+    transform: rotate(90deg);
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.4);
+    color: #f3f4f6;
+    font-size: 0.85rem;
+  }
+  .form-group input:focus {
+    border-color: #00ff9d;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,255,157,0.2);
+  }
+  .form-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+    color: #e2e8f0;
+  }
+  .form-switch input {
+    accent-color: #00ff9d;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 3px;
+    background: #00ff9d;
+    color: #0a0e27;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-submit:hover {
+    background: #00cc7d;
+    transform: translateY(-1px);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .alert {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    display: none;
+    padding: 0.5rem;
+    border-radius: 3px;
+    text-align: center;
+  }
+  .alert.error {
+    background: rgba(239,68,68,0.15);
+    border-left: 3px solid #ef4444;
+    color: #fecaca;
+    display: block;
+  }
+  .alert.success {
+    background: rgba(0,255,157,0.1);
+    border-left: 3px solid #00ff9d;
+    color: #a7f3d0;
+    display: block;
+  }

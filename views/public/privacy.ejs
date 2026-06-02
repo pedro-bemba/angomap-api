@@ -1,0 +1,101 @@
+<%
+  const activePage = 'privacy';
+  const title = 'Política de Privacidade - Angomap API';
+%>
+
+<div class="legal-page py-5">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3" style="color: #ffffff;">
+                Política de <span style="color: #00ff9d;">Privacidade</span>
+            </h2>
+            <div class="divider-glow mx-auto mb-4"></div>
+            <p class="lead mx-auto" style="color: #00ff9d; max-width: 600px;">
+                Como recolhemos, usamos e protegemos os seus dados
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="legal-content p-4 p-md-5">
+                    <h3>1. Informações recolhidas</h3>
+                    <p>A Angomap API recolhe apenas informações estritamente necessárias para o funcionamento e segurança do serviço:</p>
+                    <ul>
+                        <li><strong>Endereço IP</strong> – para controlo de limites de taxa e diagnóstico.</li>
+                        <li><strong>User‑Agent</strong> – para análise de tráfego e compatibilidade.</li>
+                        <li><strong>URLs requisitados</strong> – para registo de acessos.</li>
+                    </ul>
+                    <p><strong>Não recolhemos</strong> dados pessoais como nomes, emails, localização precisa ou cookies de rastreamento.</p>
+
+                    <h3>2. Utilização dos dados</h3>
+                    <p>Os dados recolhidos são usados exclusivamente para:</p>
+                    <ul>
+                        <li>Garantir a estabilidade e segurança da API (limitação de taxa).</li>
+                        <li>Monitorizar o desempenho e detetar anomalias.</li>
+                        <li>Melhorar a infra‑estrutura.</li>
+                    </ul>
+
+                    <h3>3. Partilha de dados</h3>
+                    <p>Não vendemos, alugamos ou partilhamos os dados de registo com terceiros, excepto quando exigido por lei.</p>
+
+                    <h3>4. Armazenamento e retenção</h3>
+                    <p>Os registos de acesso são mantidos por um período máximo de 30 dias para análise de incidentes e depois anonimizados ou eliminados.</p>
+
+                    <h3>5. Cookies</h3>
+                    <p>Esta API não utiliza cookies persistentes. Apenas pode ser usado um cookie de sessão caso utilize a interface administrativa (apenas para administradores autenticados).</p>
+
+                    <h3>6. Segurança</h3>
+                    <p>Adoptamos medidas técnicas razoáveis para proteger os dados contra acessos não autorizados, incluindo firewalls e encriptação de comunicação (HTTPS em produção).</p>
+
+                    <h3>7. Seus direitos</h3>
+                    <p>Pode solicitar a exclusão dos seus dados de registo (associados ao seu IP) contactando <a href="mailto:privacy@angomap.com">privacy@angomap.com</a>. Responderemos no prazo máximo de 30 dias.</p>
+
+                    <h3>8. Alterações a esta política</h3>
+                    <p>Notificaremos os utilizadores através da página de documentação caso haja alterações significativas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0e27 0%, #141b3d 100%);
+        min-height: 70vh;
+    }
+    .divider-glow {
+        width: 80px;
+        height: 3px;
+        background: #00ff9d;
+        border-radius: 3px;
+        box-shadow: 0 0 10px rgba(0,255,157,0.5);
+    }
+    .legal-content {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 5px;
+        backdrop-filter: blur(4px);
+    }
+    .legal-content h3 {
+        color: #00ff9d;
+        font-size: 1.3rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .legal-content p, .legal-content ul {
+        color: #cbd5e1;
+        line-height: 1.6;
+    }
+    .legal-content ul {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .legal-content a {
+        color: #00ff9d;
+        text-decoration: none;
+    }
+    .legal-content a:hover {
+        text-decoration: underline;
+    }
+</style>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title%></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png">
+
+<link rel="apple-touch-icon" href="/images/favicon_io/apple-touch-icon.png">
+
+<link rel="manifest" href="/images/favicon_io/site.webmanifest">
+
+<link rel="stylesheet" href="/css/private/dashboard/index.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="logo">Angomap API</a>
+            </div>
+            <ul class="nav">
+                <li class="nav-item">
+                    <a href="/admin/dashboard" class="nav-link <%= activePage === 'dashboard' ? 'active' : '' %>">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/provincias" class="nav-link <%= activePage === 'provincias' ? 'active' : '' %>">
+                        <i class="fas fa-map-marker-alt"></i> Províncias
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/municipios" class="nav-link <%= activePage === 'municipios' ? 'active' : '' %>">
+                        <i class="fas fa-city"></i> Municípios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/comunas" class="nav-link <%= activePage === 'comunas' ? 'active' : '' %>">
+                        <i class="fas fa-tree"></i> Comunas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/usuarios" class="nav-link <%= activePage === 'usuarios' ? 'active' : '' %>">
+                        <i class="fas fa-users"></i> Utilizadores
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/logs" class="nav-link <%= activePage === 'logs' ? 'active' : '' %>">
+                        <i class="fas fa-history"></i> Logs
+                    </a>
+                </li>
+                <li class="nav-item position-relative">
+    <a href="/admin/feedback" class="nav-link <%= activePage === 'feedback' ? 'active' : '' %>">
+        <i class="fas fa-comment-dots"></i> Feedback
+        <% if (locals.unreadFeedback && locals.unreadFeedback > 0) { %>
+            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill" style="font-size: 0.6rem;"><%= locals.unreadFeedback %></span>
+        <% } %>
+    </a>
+</li>
+            </ul>
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="user-name"><%= user?.nome || 'Admin' %></span>
+                    <form action="/auth/logout" method="POST" style="display: inline;">
+                        <button type="submit" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- O conteúdo da página (dashboard, etc.) será injetado aqui pelo express-ejs-layouts -->
+            <div class="page-content">
+                <%- body %>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <script src="/js/private/dashboard/index.js"></script>
+</body>
+</html>

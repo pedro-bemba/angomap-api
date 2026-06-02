@@ -1,0 +1,25 @@
+api.angomap.ao               # HOME PAGE
+api.angomap.ao/docs          # DOCUMENTATION
+api.angomap.ao/about         # ABOUT PROJECT
+
+api.angomap.ao/auth/login    # SIGN IN
+api.angomap.ao/auth/sign     # SIGN UP
+api.angomap.ao/auth/recover  # RECOVER AN ACCOUNT > EMAIL | PASSWORD
+
+api.angomap.ao/profile        # VIEWING
+api.angomap.ao/profile/edit   # EDITING
+api.angomap.ao/profile/config # SETTING
+
+api.angomap.ao/public/v1/provincias # LIST
+api.angomap.ao/public/v1/municipios # LIST
+api.angomap.ao/public/v1/comunas    # LIST
+
+api.angomap.ao/private/v1/provincias # CRUD
+api.angomap.ao/private/v1/municipios # CRUD
+api.angomap.ao/private/v1/comunas    # CRUD
+
+api.angomap.ao/auth/admin-login     # SIGN IN
+api.angomap.ao/auth/admin-sign      # SIGN UP
+api.angomap.ao/auth/admin-recover   # RECOVER AN ACCOUNT > EMAIL | PASSWORD
+
+api.angomap.ao/private/api/users # CONFIG

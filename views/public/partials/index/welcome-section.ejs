@@ -1,0 +1,276 @@
+<!-- Welcome Section - Hero Banner -->
+<div class="hero-section w-100" style="background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%); margin-top: -1.5rem; position: relative; overflow: hidden;">
+    <!-- Background Pattern -->
+    <div class="hero-pattern"></div>
+    
+    <!-- Animated Code Particles -->
+    <div class="code-particles"></div>
+
+    <div class="container py-5 position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-10 mx-auto text-center">
+                <!-- Title with Code Style -->
+                <div class="title-wrapper mb-3">
+                    <h1 class="display-3 fw-bold text-white d-inline-block mx-2">
+                        <span class="text-gradient-primary">ANGOMAP</span>
+                    </h1>
+                </div>
+
+                <!-- Description with Code Style - Mais Informativa -->
+                <div class="description-wrapper mb-4 mx-auto" style="max-width: 70%;">
+                    <span class="comment-line">// API RESTful para dados territoriais de Angola</span>
+                    <p style="text-align: justify;" class="description-text mt-3">
+                        O <span class="code-highlight">Angomap</span> fornece uma API moderna e documentada para consulta da 
+                        estrutura administrativa de Angola. Disponível endpoints para <span class="code-highlight">províncias</span>, 
+                        <span class="code-highlight">municípios</span> e <span class="code-highlight">comunas</span>, 
+                        com suporte a <span class="code-highlight">filtros</span>, <span class="code-highlight">paginação</span> e 
+                        <span class="code-highlight">ordenação</span>. Ideal para sistemas de gestão pública, aplicações de mapeamento 
+                        e projetos de Business Intelligence que necessitam de dados territoriais atualizados.
+                    </p>
+                    <div class="features-list mt-3">
+                        <span class="feature-item"><i class="fas fa-check-circle"></i> Dados oficiais</span>
+                        <span class="feature-item"><i class="fas fa-check-circle"></i> JSON estruturado</span>
+                        <span class="feature-item"><i class="fas fa-check-circle"></i> Alta performance</span>
+                        <span class="feature-item"><i class="fas fa-check-circle"></i> Documentação completa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Wave Divider - Corrigido -->
+    <div class="wave-divider">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00ff9d;stop-opacity:0.12" />
+                    <stop offset="50%" style="stop-color:#00b7ff;stop-opacity:0.12" />
+                    <stop offset="100%" style="stop-color:#00ff9d;stop-opacity:0.12" />
+                </linearGradient>
+                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00ff9d;stop-opacity:0.06" />
+                    <stop offset="50%" style="stop-color:#00b7ff;stop-opacity:0.06" />
+                    <stop offset="100%" style="stop-color:#00ff9d;stop-opacity:0.06" />
+                </linearGradient>
+            </defs>
+            <!-- Camada 1 -->
+            <path class="wave-layer wave-layer-1" fill="url(#grad1)" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,320L0,320Z"></path>
+            <!-- Camada 2 -->
+            <path class="wave-layer wave-layer-2" fill="url(#grad2)" d="M0,96L48,101.3C96,107,192,117,288,112C384,107,480,85,576,80C672,75,768,85,864,96C960,107,1056,117,1152,112C1248,107,1344,85,1392,74.7L1440,64L1440,320L0,320Z"></path>
+        </svg>
+    </div>
+</div>
+
+<style>
+    /* Hero Base */
+    .hero-section {
+        position: relative;
+    }
+    
+    /* Background Pattern */
+    .hero-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300ff9d' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+    }
+    
+    /* Code Particles */
+    .code-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    
+    /* Title Styles */
+    .title-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .text-gradient-primary {
+        background: linear-gradient(135deg, #00ff9d, #00b7ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    /* Description Styles */
+    .comment-line {
+        color: #6272a4;
+        font-family: 'Courier New', monospace;
+        font-size: 0.85rem;
+    }
+    
+    .description-text {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: center;
+    }
+    
+    .code-highlight {
+        background: rgba(0, 255, 157, 0.1);
+        color: #00ff9d;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.9rem;
+    }
+    
+    /* Features List */
+    .features-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    
+    .feature-item {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        font-family: monospace;
+    }
+    
+    .feature-item i {
+        color: #00ff9d;
+        margin-right: 5px;
+        font-size: 0.75rem;
+    }
+    
+    /* Wave Divider */
+    .wave-divider {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        line-height: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    
+    .wave-divider svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    /* Altura da onda */
+    .wave-divider svg {
+        height: 50px;
+    }
+    
+    /* Ondas Animadas - Sem sair da borda */
+    .wave-layer-1 {
+        animation: waveMove 8s ease-in-out infinite;
+        transform-origin: center;
+        transform-box: fill-box;
+    }
+    
+    .wave-layer-2 {
+        animation: waveMove 12s ease-in-out infinite reverse;
+        transform-origin: center;
+        transform-box: fill-box;
+    }
+    
+    @keyframes waveMove {
+        0% {
+            transform: translateX(0) scaleX(1);
+        }
+        50% {
+            transform: translateX(-0.5%) scaleX(1.005);
+        }
+        100% {
+            transform: translateX(0) scaleX(1);
+        }
+    }
+    
+    /* Partículas Flutuantes */
+    @keyframes float {
+        from {
+            transform: translateY(100%) rotate(0deg);
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.08;
+        }
+        to {
+            transform: translateY(-100%) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    
+    .particle {
+        pointer-events: none;
+        user-select: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .display-3 {
+            font-size: 2rem;
+        }
+        
+        .description-text {
+            font-size: 0.85rem;
+        }
+        
+        .hero-section .container {
+            padding: 2rem 0;
+        }
+        
+        .wave-divider svg {
+            height: 30px;
+        }
+        
+        .features-list {
+            gap: 0.8rem;
+        }
+        
+        .feature-item {
+            font-size: 0.7rem;
+        }
+        
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-0.3%); }
+        }
+    }
+</style>
+
+<script>
+// Add floating code particles
+document.addEventListener('DOMContentLoaded', function() {
+    const particlesContainer = document.querySelector('.code-particles');
+    if (!particlesContainer) return;
+    
+    const codeSnippets = ['{ }', '()', '=>', 'const', 'let', 'async', 'await', 'fetch', 'JSON', 'API', 'GET', 'POST', 'axios', 'data', 'map', 'filter'];
+    
+    for(let i = 0; i < 12; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        particle.style.position = 'absolute';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.opacity = Math.random() * 0.08 + 0.02;
+        particle.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        particle.style.fontFamily = 'monospace';
+        particle.style.color = '#00ff9d';
+        particle.style.whiteSpace = 'nowrap';
+        particle.style.pointerEvents = 'none';
+        particle.style.animation = `float ${Math.random() * 15 + 10}s linear infinite`;
+        particlesContainer.appendChild(particle);
+    }
+});
+</script>

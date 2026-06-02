@@ -1,0 +1,48 @@
+<%
+  const activePage = 'feedback';
+%>
+
+<div class="two-column-layout">
+  <!-- Coluna ESQUERDA: Tabela -->
+  <div class="col-table">
+    <%- include('_table', { feedbacks: feedbacks }) %>
+  </div>
+
+  <!-- Coluna DIREITA: Painel de acção -->
+  <div class="col-form">
+    <%- include('_form', { feedback: null }) %>
+  </div>
+</div>
+
+<style>
+  .two-column-layout {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 70vh;
+  }
+  .col-table {
+    flex: 2;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .col-form {
+    flex: 1;
+    backdrop-filter: blur(4px);
+    margin: 0;
+    padding: 1rem;
+  }
+  @media (max-width: 768px) {
+    .two-column-layout {
+      flex-direction: column;
+    }
+    .col-form {
+      border-left: none;
+    }
+  }
+</style>
+
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;"></div>

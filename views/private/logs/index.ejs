@@ -1,0 +1,77 @@
+<%
+  const activePage = 'logs';
+%>
+
+<div class="logs-container">
+  <!-- Cabeçalho com pesquisa e contador -->
+  <div class="table-header">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Pesquisar por ação, utilizador, descrição ou IP...">
+    </div>
+    <div class="table-info">
+      Total: <strong id="totalCount"><%= logs ? logs.length : 0 %></strong> registos
+    </div>
+  </div>
+
+  <!-- Tabela de logs -->
+  <div class="table-wrapper">
+    <table class="table" id="logsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Utilizador</th>
+          <th>Ação</th>
+          <th>Descrição</th>
+          <th>IP</th>
+          <th>Data/Hora</th>
+        </tr>
+      </thead>
+      <tbody id="logsTableBody">
+        <% if (logs && logs.length) { %>
+          <% logs.forEach(log => { 
+            const searchStr = [
+              log.acao,
+              log.descricao || '',
+              log.ip || '',
+              log.nome_usuario || ''
+            ].join(' ').toLowerCase();
+          %>
+            <tr data-id="<%= log.id %>" data-search="<%= searchStr %>">
+              <td class="id-cell" data-label="ID">#<%= log.id %></td>
+              <td class="user-cell" data-label="Utilizador">
+                <i class="fas fa-user-circle user-icon"></i>
+                <%= log.nome_usuario || 'Sistema' %>
+              </td>
+              <td class="action-cell" data-label="Ação">
+                <span class="action-badge action-<%= log.acao.toLowerCase().replace(/_/g, '-') %>">
+                  <%= log.acao %>
+                </span>
+              </td>
+              <td class="desc-cell" data-label="Descrição"><%= log.descricao || '—' %></td>
+              <td class="ip-cell" data-label="IP"><%= log.ip || '—' %></td>
+              <td class="date-cell" data-label="Data/Hora"><%= new Date(log.criado_em).toLocaleString() %></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="6" class="empty">
+              <i class="fas fa-inbox"></i> Nenhum log registado.
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginação (idêntica à das províncias) -->
+  <div class="pagination-controls">
+    <div class="pagination-buttons">
+      <button id="prevPageBtn" class="btn-pagination" disabled>« Anterior</button>
+      <span id="pageInfo">Página 1 de 1</span>
+      <button id="nextPageBtn" class="btn-pagination" disabled>Próxima »</button>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/css/private/logs/log.css">
+<script src="/js/private/logs/log.js"></script>

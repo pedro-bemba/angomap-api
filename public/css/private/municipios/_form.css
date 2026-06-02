@@ -1,0 +1,82 @@
+  .form-panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 3px;
+    padding: 1.4rem;
+    max-width: 400px;
+  }
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .form-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f3f4f6;
+  }
+  .reset-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    color: #6b7280;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    color: #00ff9d;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.4);
+    color: #f3f4f6;
+  }
+  .form-group select option {
+    background: #1f2937;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: #00ff9d;
+    outline: none;
+  }
+  .form-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+  }
+  .form-switch input {
+    accent-color: #00ff9d;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 3px;
+    background: #00ff9d;
+    color: #0a0e27;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-submit:hover {
+    opacity: 0.9;
+  }
+  .alert {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    display: none;
+  }
+  .alert.error { color: #ef4444; }
+  .alert.success { color: #00ff9d; }

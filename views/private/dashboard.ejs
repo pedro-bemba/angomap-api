@@ -1,0 +1,96 @@
+<!-- Primeira linha: stats geográficos -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-title">Províncias</div>
+        <div class="stat-value"><%= stats.provincias %></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Municípios</div>
+        <div class="stat-value"><%= stats.municipios %></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Comunas</div>
+        <div class="stat-value"><%= stats.comunas %></div>
+    </div>
+</div>
+
+<!-- Segunda linha: estatísticas de utilizadores -->
+<div class="stats-grid" style="margin-top: 1.5rem;">
+    <div class="stat-card">
+        <div class="stat-title">Utilizadores Totais</div>
+        <div class="stat-value"><%= totalUsuarios %></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Utilizadores Activos</div>
+        <div class="stat-value"><%= usuariosAtivos %></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Logins Hoje</div>
+        <div class="stat-value"><%= loginsHoje %></div>
+    </div>
+</div>
+<!-- Actividade Recente (estilo idêntico à página de logs) -->
+<div class="logs-card">
+    <div class="logs-card-header">
+        <h3><i class="fas fa-history"></i> Actividade Recente</h3>
+        <span class="badge-log-count"><%= logsRecentes ? logsRecentes.length : 0 %> registos</span>
+    </div>
+
+    <!-- Pesquisa em tempo real -->
+    <div class="search-box logs-search">
+        <input type="text" id="dashboardLogSearch" placeholder="Pesquisar por ação, utilizador, descrição ou IP...">
+    </div>
+
+    <!-- Tabela de logs -->
+    <div class="table-wrapper">
+        <table class="table" id="dashboardLogsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Utilizador</th>
+                    <th>Ação</th>
+                    <th>Descrição</th>
+                    <th>IP</th>
+                    <th>Data/Hora</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardLogsTableBody">
+                <% if (logsRecentes && logsRecentes.length) { %>
+                    <% logsRecentes.forEach(log => { 
+                        const searchStr = [
+                            log.acao,
+                            log.descricao || '',
+                            log.ip || '',
+                            log.nome_usuario || ''
+                        ].join(' ').toLowerCase();
+                    %>
+                        <tr data-search="<%= searchStr %>">
+                            <td class="id-cell" data-label="ID">#<%= log.id %></td>
+                            <td class="user-cell" data-label="Utilizador">
+                                <i class="fas fa-user-circle user-icon"></i>
+                                <%= log.nome_usuario || 'Sistema' %>
+                            </td>
+                            <td class="action-cell" data-label="Ação">
+                                <span class="action-badge action-<%= log.acao.toLowerCase().replace(/_/g, '-') %>">
+                                    <%= log.acao %>
+                                </span>
+                            </td>
+                            <td class="desc-cell" data-label="Descrição"><%= log.descricao || '—' %></td>
+                            <td class="ip-cell" data-label="IP"><%= log.ip || '—' %></td>
+                            <td class="date-cell" data-label="Data/Hora"><%= new Date(log.criado_em).toLocaleString() %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr class="empty-row">
+                        <td colspan="6">
+                            <i class="fas fa-inbox"></i> Nenhuma actividade recente
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<link rel="stylesheet" href="/css/private/dashboard/dashboard.css">
+<script src="/js/private/dashboard/dashboard.js"></script>

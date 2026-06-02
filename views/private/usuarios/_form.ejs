@@ -1,0 +1,48 @@
+<%
+  const isSuperAdmin = locals.user && locals.user.role === 'super_admin';
+%>
+
+<div class="form-panel <%= !isSuperAdmin ? 'disabled-panel' : '' %>">
+  <div class="form-header">
+    <h3 id="formTitle">Novo Utilizador</h3>
+    <button type="button" id="resetFormBtn" class="reset-btn" <%= !isSuperAdmin ? 'disabled' : '' %>>＋</button>
+  </div>
+
+  <form id="usuarioForm">
+    <div class="form-group">
+      <label>Nome completo *</label>
+      <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required <%= !isSuperAdmin ? 'disabled' : '' %>>
+    </div>
+
+    <div class="form-group">
+      <label>Email *</label>
+      <input type="email" id="email" name="email" placeholder="exemplo@dominio.com" required <%= !isSuperAdmin ? 'disabled' : '' %>>
+    </div>
+
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" <%= !isSuperAdmin ? 'disabled' : '' %>>
+      <small class="form-text text-muted">Deixar em branco para manter a senha actual (apenas na edição).</small>
+    </div>
+
+    <div class="form-group">
+      <label>Nível de acesso *</label>
+      <select id="role" name="role" required <%= !isSuperAdmin ? 'disabled' : '' %>>
+        <option value="user">Utilizador</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </div>
+
+    <div class="form-switch">
+      <span>Utilizador activo</span>
+      <input type="checkbox" id="estado" checked <%= !isSuperAdmin ? 'disabled' : '' %>>
+    </div>
+
+    <button type="submit" id="submitBtn" class="btn-submit" <%= !isSuperAdmin ? 'disabled' : '' %>>Salvar</button>
+  </form>
+
+  <div id="formAlert" class="alert"></div>
+</div>
+
+<link rel="stylesheet" href="/css/private/usuarios/_form.css">
+<script src="/js/private/usuarios/_form.js"></script>

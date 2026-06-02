@@ -1,0 +1,40 @@
+<!-- Cabeçalho com pesquisa e contador -->
+<div class="table-header">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar por email ou mensagem...">
+  </div>
+  <div class="table-info">
+    Total: <strong id="totalCount">0</strong>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table class="table" id="feedbackTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Mensagem</th>
+        <th>Lido</th>
+        <th>Respondido</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody id="feedbackTableBody">
+      <!-- as linhas serão inseridas via JavaScript -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginação -->
+<div class="pagination-controls">
+
+  <div class="pagination-buttons">
+    <button id="prevPageBtn" class="btn-pagination" disabled>« Anterior</button>
+    <span id="pageInfo">Página 1 de 1</span>
+    <button id="nextPageBtn" class="btn-pagination" disabled>Próxima »</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/css/private/feedback/_table.css">
+<script src="/js/private/feedback/_table.js"></script>

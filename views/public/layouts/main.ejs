@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body class="app-body">
+
+    <%- include('../partials/header') %>
+    <main class="app-content">
+        <%- body %>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+
+<style>
+    html, body {
+    height: 100%;
+}
+
+.app-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* conteúdo ocupa espaço disponível */
+.app-content {
+    flex: 1;
+}
+
+/* footer fica sempre no fim */
+.footer {
+    margin-top: auto;
+}
+</style>

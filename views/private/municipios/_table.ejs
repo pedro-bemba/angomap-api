@@ -1,0 +1,63 @@
+<!-- Container para mensagens Toast -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Header com pesquisa e contador -->
+<div class="table-header">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar município...">
+  </div>
+  <div class="table-info">
+    Total: <strong id="totalCount"><%= municipios ? municipios.length : 0 %></strong>
+  </div>
+</div>
+
+<!-- Tabela -->
+<div class="table-wrapper">
+  <table class="table" id="municipiosTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Província</th>
+        <th>Comunas</th>
+        <th>Estado</th>
+        <th>Data</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="municipiosTableBody">
+      <% if (municipios && municipios.length) { %>
+        <% municipios.forEach(mun => { %>
+          <tr data-id="<%= mun.id %>" data-nome="<%= mun.nome.toLowerCase() %>">
+            <td class="id-cell" data-label="ID">#<%= mun.id %>
+            <td class="nome-cell" data-label="Nome"><%= mun.nome %></td>
+            <td class="provincia-cell" data-label="Província"><%= mun.nome_provincia || '-' %></td>
+            <td class="comunas-cell" data-label="Comunas"><span class="badge"><%= mun.total_comunas || 0 %></span></td>
+            <td class="estado-cell" data-label="Estado"><span class="badge <%= mun.estado == 1 ? 'status-on' : 'status-off' %>"><%= mun.estado == 1 ? 'Activo' : 'Inactivo' %></span></td>
+            <td class="data-cell" data-label="Data"><%= mun.criado_em ? new Date(mun.criado_em).toLocaleDateString() : '—' %></td>
+            <td class="acoes-cell">
+              <div class="actions">
+                <button class="btn-action btn-edit" onclick="editMunicipio(<%= mun.id %>)">Editar</button>
+                <button class="btn-action btn-delete" onclick="deleteMunicipio(<%= mun.id %>)">Apagar</button>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="7" class="empty">Nenhum município encontrado<\/td><\/tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginação -->
+<div class="pagination-controls">
+  <div class="pagination-buttons">
+    <button id="prevPageBtn" class="btn-pagination" disabled>« Anterior</button>
+    <span id="pageInfo">Página 1 de 1</span>
+    <button id="nextPageBtn" class="btn-pagination" disabled>Próxima »</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/css/private/municipios/_table.css">
+<script src="/js/private/municipios/_table.js"></script>

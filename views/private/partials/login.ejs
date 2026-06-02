@@ -1,0 +1,35 @@
+<!-- Container para mensagens -->
+<div id="loginAlertsContainer" class="mb-3"></div>
+
+<form id="loginForm" style="font-family: 'Inter', sans-serif;">
+    <div class="mb-3">
+        <label class="form-label fw-semibold small">E-mail</label>
+        <input type="email" id="login_email" class="form-control" placeholder="seu@email.com" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold small">Senha</label>
+        <input type="password" id="login_password" class="form-control" placeholder="••••••••" required>
+    </div>
+    <div class="mb-3 d-flex justify-content-between align-items-center">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="remember">
+            <label class="form-check-label small" for="remember">Lembrar-me</label>
+        </div>
+        <a href="/auth/forgot-password" class="small text-decoration-none" style="color: #00ff9d;">
+            Esqueceu a senha?
+        </a>
+    </div>
+    <button type="submit" class="btn w-100 py-2 mb-3" style="background: #0a0e27; color: white; font-weight: 600; border-radius: 12px;">
+        <i class="fas fa-sign-in-alt me-2"></i> Entrar
+    </button>
+    <div class="position-relative text-center my-3">
+        <hr class="hr">
+        <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 small text-muted">ou</span>
+    </div>
+    <button type="button" class="btn w-100 py-2" style="background: #f8f9fa; font-weight: 500; border-radius: 12px;"
+            onclick="document.querySelector('.auth-tab[data-form=\'signup\']').click()">
+        <i class="fas fa-user-plus me-2"></i> Criar nova conta
+    </button>
+</form>
+
+<script src="/js/private/auth/login.js"></script>

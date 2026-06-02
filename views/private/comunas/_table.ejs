@@ -1,0 +1,61 @@
+<!-- Container para mensagens Toast -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Header com pesquisa e contador -->
+<div class="table-header">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar comuna...">
+  </div>
+  <div class="table-info">
+    Total: <strong id="totalCount"><%= comunas ? comunas.length : 0 %></strong>
+  </div>
+</div>
+
+<!-- Tabela -->
+<div class="table-wrapper">
+  <table class="table" id="comunasTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Município</th>
+        <th>Estado</th>
+        <th>Data</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="comunasTableBody">
+      <% if (comunas && comunas.length) { %>
+        <% comunas.forEach(com => { %>
+          <tr data-id="<%= com.id %>" data-nome="<%= com.nome.toLowerCase() %>">
+            <td class="id-cell" data-label="ID">#<%= com.id %></td>
+            <td class="nome-cell" data-label="Nome"><%= com.nome %></td>
+            <td class="municipio-cell" data-label="Município"><%= com.nome_municipio || '-' %></td>
+            <td class="estado-cell" data-label="Estado"><span class="badge <%= com.estado == 1 ? 'status-on' : 'status-off' %>"><%= com.estado == 1 ? 'Activo' : 'Inactivo' %></span></td>
+            <td class="data-cell" data-label="Data"><%= com.criado_em ? new Date(com.criado_em).toLocaleDateString() : '—' %></td>
+            <td class="acoes-cell">
+              <div class="actions">
+                <button class="btn-action btn-edit" onclick="editComuna(<%= com.id %>)">Editar</button>
+                <button class="btn-action btn-delete" onclick="deleteComuna(<%= com.id %>)">Apagar</button>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="6" class="empty">Nenhuma comuna encontrada</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginação -->
+<div class="pagination-controls">
+  <div class="pagination-buttons">
+    <button id="prevPageBtn" class="btn-pagination" disabled>« Anterior</button>
+    <span id="pageInfo">Página 1 de 1</span>
+    <button id="nextPageBtn" class="btn-pagination" disabled>Próxima »</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/css/private/comunas/_table.css">
+<script src="/js/private/comunas/_table.js"></script>

@@ -1,0 +1,53 @@
+<!-- Statistics Cards Section -->
+<div class="container mb-5">
+    <h2 class="text-center mb-4" style="color: #001f3f;">Estatísticas do Sistema</h2>
+    <div class="row g-4">
+        <!-- Províncias Card -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm stats-card">
+                <div class="card-body text-center">
+                    <div class="stats-icon mb-3">
+                        <i class="bi bi-building fs-1"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold" style="color: #001f3f;">
+                        <%= stats.total_provincias %>
+                    </h3>
+                    <h5 class="card-title">Províncias</h5>
+                    <p class="card-text text-muted">Total de províncias cadastradas</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Municípios Card -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm stats-card">
+                <div class="card-body text-center">
+                    <div class="stats-icon mb-3">
+                        <i class="bi bi-shop fs-1"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold" style="color: #001f3f;">
+                        <%= stats.total_municipios %>
+                    </h3>
+                    <h5 class="card-title">Municípios</h5>
+                    <p class="card-text text-muted">Total de municípios cadastrados</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comunas Card -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm stats-card">
+                <div class="card-body text-center">
+                    <div class="stats-icon mb-3">
+                        <i class="bi bi-house-heart fs-1"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold" style="color: #001f3f;">
+                        <%= stats.total_comunas %>
+                    </h3>
+                    <h5 class="card-title">Comunas</h5>
+                    <p class="card-text text-muted">Total de comunas cadastradas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

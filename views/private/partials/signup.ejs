@@ -1,0 +1,98 @@
+<!-- Container para mensagens globais -->
+<div id="alerts-container" class="mb-3"></div>
+
+<!-- Formulário de Cadastro (2 etapas, sem verificação) -->
+<form id="signupForm" class="signup-form" style="font-family: 'Inter', sans-serif;">
+    <!-- Indicador de etapas (apenas 2) -->
+    <div class="steps-indicator">
+        <div class="step active" data-step="1">
+            <div class="step-circle">
+                <i class="fas fa-user step-icon"></i>
+                <span class="step-number">1</span>
+            </div>
+            <div class="step-label">Dados Pessoais</div>
+        </div>
+        <div class="step" data-step="2">
+            <div class="step-circle">
+                <i class="fas fa-lock step-icon"></i>
+                <span class="step-number">2</span>
+            </div>
+            <div class="step-label">Segurança</div>
+        </div>
+    </div>
+
+    <!-- ETAPA 1: Dados Pessoais -->
+    <div id="step-1" class="form-step active">
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Nome completo</label>
+            <div class="input-group-icon">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required>
+            </div>
+            <div class="invalid-feedback">Nome é obrigatório</div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">E-mail</label>
+            <div class="input-group-icon">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" class="form-control" placeholder="admin@angomap.ao" required>
+            </div>
+            <div class="invalid-feedback">E-mail válido é obrigatório</div>
+        </div>
+        <button type="button" class="btn-next w-100" onclick="nextStep()">
+            Próximo <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+    </div>
+
+    <!-- ETAPA 2: Segurança -->
+    <div id="step-2" class="form-step">
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Senha</label>
+            <div class="input-group-icon">
+                <i class="fas fa-key input-icon"></i>
+                <input type="password" id="senha" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                <button type="button" class="toggle-password" data-target="senha" tabindex="-1">
+                    <i class="fas fa-eye-slash"></i>
+                </button>
+            </div>
+            <small class="text-muted">Use pelo menos 6 caracteres, com letras e números</small>
+            <div class="invalid-feedback">Senha deve ter pelo menos 6 caracteres</div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Confirmar senha</label>
+            <div class="input-group-icon">
+                <i class="fas fa-check-circle input-icon"></i>
+                <input type="password" id="confirmar_senha" class="form-control" placeholder="••••••••" required>
+                <button type="button" class="toggle-password" data-target="confirmar_senha" tabindex="-1">
+                    <i class="fas fa-eye-slash"></i>
+                </button>
+            </div>
+            <div class="invalid-feedback">As senhas não coincidem</div>
+        </div>
+        <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="terms" required>
+            <label class="form-check-label small" for="terms">
+                Aceito os <a href="/terms" target="_blank">Termos de Serviço</a>
+            </label>
+        </div>
+        <div class="d-flex gap-3">
+            <button type="button" class="btn-prev" onclick="prevStep()">
+                <i class="fas fa-arrow-left me-2"></i> Voltar
+            </button>
+            <button type="button" class="btn-submit flex-grow-1" onclick="submitSignup()">
+                <i class="fas fa-user-plus me-2"></i> Criar Conta
+            </button>
+        </div>
+    </div>
+
+    <div class="divider">
+        <span>ou</span>
+    </div>
+
+    <button type="button" class="btn-outline w-100" onclick="switchTab('login')">
+        <i class="fas fa-sign-in-alt me-2"></i> Já tenho conta
+    </button>
+</form>
+
+<link rel="stylesheet" href="/css/private/auth/sign.css">
+<script src="/js/private/auth/sign.js"></script>

@@ -1,0 +1,103 @@
+<footer class="footer" style="background: #0a0e27;">
+
+    <!-- Main Footer -->
+    <div class="container pt-5 pb-4">
+        <div class="row">
+            <!-- Brand Column -->
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">
+                    <a class="navbar-brand" href="/">
+                        <code style="color: #00ff9d; font-size: 1.3rem;">&lt;ANGOMAP/&gt;</code>
+                    </a>
+                    <p class="text-white-50 small">
+                        API RESTful para gestão territorial de Angola, fornecendo dados estruturados
+                        de províncias, municípios e comunas para integração em suas aplicações.
+                    </p>
+                    <div class="footer-social mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links Columns -->
+            <div class="col-lg-8">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <h6 class="footer-title">Plataforma</h6>
+                        <ul class="footer-links">
+                            <li><a href="/"><i class="fas fa-chevron-right"></i> Início</a></li>
+                            <li><a href="/docs"><i class="fas fa-chevron-right"></i> Documentação</a></li>
+                            <li><a href="/#sobre"><i class="fas fa-chevron-right"></i> Sobre</a></li>
+                            <li><a href="/api-docs" target="_blank"><i class="fas fa-chevron-right"></i> API Explorer</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <h6 class="footer-title">Suporte</h6>
+                        <ul class="footer-links">
+                            <li><a href="mailto:contato@angomap.com"><i class="fas fa-envelope"></i>
+                                    contato@angomap.com</a></li>
+                            <li><a href="/faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                            <li><a href="/privacy"><i class="fas fa-shield-alt"></i> Privacidade</a></li>
+                            <li><a href="/terms"><i class="fas fa-file-contract"></i> Termos de Uso</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <h6 class="footer-title">Feedback</h6>
+                        <form id="feedbackForm" class="footer-feedback-form">
+                            <div class="mb-2">
+                                <input 
+                                    type="email" 
+                                    class="form-control form-control-sm" 
+                                    id="feedbackEmail" 
+                                    placeholder="Seu email"
+                                >
+                            </div>
+
+                            <div class="mb-2">
+                                <textarea 
+                                    class="form-control form-control-sm" 
+                                    id="feedbackMessage" 
+                                    rows="3"    
+                                    placeholder="Deixe sua sugestão, erro ou ideia..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-sm btn-feedback w-100">
+                                Enviar Feedback
+                            </button>
+                            <small id="feedbackStatus" class="d-block mt-2 text-center"></small>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Divider -->
+        <hr class="footer-divider">
+
+        <!-- Copyright -->
+        <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="copyright mb-0">
+                    &copy; <%= year %> Angomap API. Todos os direitos reservados.
+                </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="copyright mb-0">
+                    Versão 1.0.0 | Desenvolvido com <i class="fas fa-heart" style="color: #ff6b6b;"></i> para Angola
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<link rel="stylesheet" href="/css/public/suporte/footer.css">
+<script src="/js/public/suporte/footer.js"></script>
