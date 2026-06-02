@@ -95,7 +95,6 @@
         }
 
         row.innerHTML = `
-          <td class="id-cell" data-label="ID">#${escapeHtml(user.id)}<\/td>
           <td class="nome-cell" data-label="Nome">${escapeHtml(user.nome)}<\/td>
           <td class="email-cell" data-label="Email">${escapeHtml(user.email)}<\/td>
           <td class="role-cell" data-label="Role">${roleText}<\/td>

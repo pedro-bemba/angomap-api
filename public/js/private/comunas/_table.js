@@ -77,7 +77,6 @@
         row.setAttribute('data-id', com.id);
         row.setAttribute('data-nome', com.nome.toLowerCase());
         row.innerHTML = `
-          <td class="id-cell" data-label="ID">#${com.id}<\/td>
           <td class="nome-cell" data-label="Nome">${escapeHtml(com.nome)}<\/td>
           <td class="municipio-cell" data-label="Município">${escapeHtml(com.nome_municipio || '-')}<\/td>
           <td class="estado-cell" data-label="Estado"><span class="badge ${com.estado == 1 ? 'status-on' : 'status-off'}">${com.estado == 1 ? 'Activo' : 'Inactivo'}<\/span><\/td>

@@ -32,7 +32,7 @@ class AdminController {
             }).length;
 
             res.render('private/dashboard', {
-                title: 'Dashboard - Angomap API',
+                title: 'Dashboard',
                 activePage: 'dashboard',
                 stats: stats,
                 totalUsuarios: totalUsuarios,
@@ -53,7 +53,7 @@ class AdminController {
         try {
             const provincias = await Provincia.findAll();
             res.render('private/provincias/index', {
-                title: 'Províncias - Angomap API',
+                title: 'Províncias',
                 activePage: 'provincias',
                 provincias
             });
@@ -171,7 +171,7 @@ class AdminController {
             const municipios = await Municipio.findAll();
             const provincias = await Provincia.findAll();
             res.render('private/municipios/index', {
-                title: 'Municípios - Angomap API',
+                title: 'Municípios',
                 activePage: 'municipios',
                 municipios,
                 provincias
@@ -288,7 +288,7 @@ class AdminController {
             const comunas = await Comuna.findAll();
             const municipios = await Municipio.findAll();
             res.render('private/comunas/index', {
-                title: 'Comunas - Angomap API',
+                title: 'Comunas',
                 activePage: 'comunas',
                 comunas,
                 municipios
@@ -404,7 +404,7 @@ class AdminController {
         try {
             const usuarios = await UsuarioService.findAll();
             res.render('private/usuarios/index', {
-                title: 'Utilizadores - Angomap Admin',
+                title: 'Utilizadores',
                 activePage: 'usuarios',
                 usuarios
             });
@@ -542,7 +542,7 @@ class AdminController {
             const FeedbackService = require('../services/feedback');
             const feedbacks = await FeedbackService.findAll();
             res.render('private/feedback/index', {
-                title: 'Feedback - Angomap Admin',
+                title: 'Feedback',
                 activePage: 'feedback',
                 feedbacks
             });

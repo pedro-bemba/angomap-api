@@ -16,7 +16,6 @@
   <table class="table" id="municipiosTable">
     <thead>
       <tr>
-        <th>ID</th>
         <th>Nome</th>
         <th>Província</th>
         <th>Comunas</th>
@@ -29,7 +28,6 @@
       <% if (municipios && municipios.length) { %>
         <% municipios.forEach(mun => { %>
           <tr data-id="<%= mun.id %>" data-nome="<%= mun.nome.toLowerCase() %>">
-            <td class="id-cell" data-label="ID">#<%= mun.id %>
             <td class="nome-cell" data-label="Nome"><%= mun.nome %></td>
             <td class="provincia-cell" data-label="Província"><%= mun.nome_provincia || '-' %></td>
             <td class="comunas-cell" data-label="Comunas"><span class="badge"><%= mun.total_comunas || 0 %></span></td>

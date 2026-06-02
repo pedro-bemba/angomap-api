@@ -16,7 +16,6 @@
   <table class="table" id="usuariosTable">
     <thead>
       <tr>
-        <th>ID</th>
         <th>Nome</th>
         <th>Email</th>
         <th>Role</th>
@@ -31,7 +30,6 @@
       <% if (usuarios && usuarios.length) { %>
         <% usuarios.forEach(user => { %>
           <tr data-id="<%= user.id %>" data-nome="<%= user.nome.toLowerCase() %>">
-            <td class="id-cell" data-label="ID">#<%= user.id %></td>
             <td class="nome-cell" data-label="Nome"><%= user.nome %></td>
             <td class="email-cell" data-label="Email"><%= user.email %></td>
             <td class="role-cell" data-label="Role">

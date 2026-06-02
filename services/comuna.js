@@ -1,4 +1,4 @@
-// services/ComunaService.js
+// services/comuna.js
 const Comuna = require('../models/comuna');
 const database = require('../configs/database');
 

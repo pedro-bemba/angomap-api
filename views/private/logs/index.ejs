@@ -18,7 +18,6 @@
     <table class="table" id="logsTable">
       <thead>
         <tr>
-          <th>ID</th>
           <th>Utilizador</th>
           <th>Ação</th>
           <th>Descrição</th>
@@ -37,7 +36,6 @@
             ].join(' ').toLowerCase();
           %>
             <tr data-id="<%= log.id %>" data-search="<%= searchStr %>">
-              <td class="id-cell" data-label="ID">#<%= log.id %></td>
               <td class="user-cell" data-label="Utilizador">
                 <i class="fas fa-user-circle user-icon"></i>
                 <%= log.nome_usuario || 'Sistema' %>

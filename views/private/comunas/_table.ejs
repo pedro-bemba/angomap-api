@@ -16,7 +16,6 @@
   <table class="table" id="comunasTable">
     <thead>
       <tr>
-        <th>ID</th>
         <th>Nome</th>
         <th>Município</th>
         <th>Estado</th>
@@ -28,7 +27,6 @@
       <% if (comunas && comunas.length) { %>
         <% comunas.forEach(com => { %>
           <tr data-id="<%= com.id %>" data-nome="<%= com.nome.toLowerCase() %>">
-            <td class="id-cell" data-label="ID">#<%= com.id %></td>
             <td class="nome-cell" data-label="Nome"><%= com.nome %></td>
             <td class="municipio-cell" data-label="Município"><%= com.nome_municipio || '-' %></td>
             <td class="estado-cell" data-label="Estado"><span class="badge <%= com.estado == 1 ? 'status-on' : 'status-off' %>"><%= com.estado == 1 ? 'Activo' : 'Inactivo' %></span></td>

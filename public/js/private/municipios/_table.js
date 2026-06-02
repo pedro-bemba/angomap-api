@@ -77,7 +77,6 @@
         row.setAttribute('data-id', mun.id);
         row.setAttribute('data-nome', mun.nome.toLowerCase());
         row.innerHTML = `
-          <td class="id-cell" data-label="ID">#${mun.id}<\/td>
           <td class="nome-cell" data-label="Nome">${escapeHtml(mun.nome)}<\/td>
           <td class="provincia-cell" data-label="Província">${escapeHtml(mun.nome_provincia || '-')}<\/td>
           <td class="comunas-cell" data-label="Comunas"><span class="badge">${mun.total_comunas || 0}<\/span><\/td>

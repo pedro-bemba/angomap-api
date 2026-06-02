@@ -1,3 +1,4 @@
+// services/usuario.js
 const User = require('../models/usuario');
 const database = require('../configs/database');
 

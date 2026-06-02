@@ -1,4 +1,4 @@
-// services/MunicipioService.js
+// services/municipio.js
 const Municipio = require('../models/municipio');
 const database = require('../configs/database');
 

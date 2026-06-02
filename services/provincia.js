@@ -1,4 +1,4 @@
-// services/ProvinciaService.js
+// services/provincia.js
 const Provincia = require('../models/provincia');
 const database = require('../configs/database');
 

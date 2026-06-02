@@ -1,4 +1,4 @@
-// services/ViewService.js
+// services/view.js
 const database = require('../configs/database');
 
 class ViewService {

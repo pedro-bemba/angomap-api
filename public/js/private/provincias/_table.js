@@ -70,7 +70,6 @@
         row.setAttribute('data-id', prov.id);
         row.setAttribute('data-nome', prov.nome.toLowerCase());
         row.innerHTML = `
-          <td class="id-cell" data-label="ID">#${prov.id}</td>
           <td class="nome-cell" data-label="Nome">${escapeHtml(prov.nome)}</td>
           <td class="capital-cell" data-label="Capital">${escapeHtml(prov.capital || '—')}</td>
           <td class="municipios-cell" data-label="Municípios"><span class="badge">${prov.total_municipios || 0}</span></td>
